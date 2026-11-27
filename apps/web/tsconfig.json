@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@lovandup/core": ["../../packages/core/src/index.ts"],
+      "@lovandup/api-contract": ["../../packages/api-contract/generated/ts/client.ts"]
+    }
+  },
+  "include": ["src", "../../packages/core/src", "../../packages/api-contract/generated/ts"]
+}

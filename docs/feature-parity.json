@@ -1,0 +1,94 @@
+{
+  "contractVersion": "2.0.0",
+  "updatedAt": "2026-11-26",
+  "features": [
+    {
+      "id": "auth",
+      "name": "Authentification, inscription, code invitation & reset mot de passe OTP",
+      "phase": 1,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "shell",
+      "name": "Navigation principale 5 onglets native par OS & badges temps réel SSE",
+      "phase": 1,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "cockpit",
+      "name": "Cockpit couple : Météo 5 axes, synthèse relationnelle & statut couple",
+      "phase": 1,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "profile",
+      "name": "Profil membre, 4 thèmes Liquid Glass / Material 3 & partage invitation",
+      "phase": 1,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "douceur",
+      "name": "Douceur : Action ou Mot doux avec points flexibles ceil(max/2)..max",
+      "phase": 2,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "offrir",
+      "name": "Offrir : 1 500 coupons (Mignons, Sortie, Coquins 1-4 HOT) & workflow dates",
+      "phase": 2,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "moments",
+      "name": "Moments : Storyline, 50 souvenirs, graphique multi-échelles & carte",
+      "phase": 2,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    },
+    {
+      "id": "coach",
+      "name": "Coach : Tensions 5 statuts, double vision & analyseur WhatsApp serveur",
+      "phase": 2,
+      "requiredOnAllPlatforms": true,
+      "status": {
+        "web": "implemented",
+        "ios": "implemented",
+        "android": "implemented"
+      }
+    }
+  ]
+}

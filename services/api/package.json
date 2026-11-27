@@ -1,0 +1,17 @@
+{
+  "name": "@lovandup/api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Backend BFF unifié lov&Up (Node 22 + SQLite / prêt PostgreSQL + REST + SSE temps réel) pour Web, iOS et Android",
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json && node dist/server.js",
+    "start": "node dist/server.js",
+    "test": "node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "@lovandup/core": "*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@lovandup/api-contract",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Contrat API unique (OpenAPI 3.1) + Générateur TypeScript / Swift / Kotlin + Vérificateur de parité lov&Up",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/codegen.mjs",
+    "check-parity": "node src/checkParity.mjs"
+  },
+  "dependencies": {
+    "@lovandup/core": "*"
+  }
+}

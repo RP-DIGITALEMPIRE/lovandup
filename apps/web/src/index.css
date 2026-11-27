@@ -1,0 +1,255 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Styles globaux lov&Up — Design System Apple iOS Liquid Glass
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  - Les couleurs, matériaux de verre et rayons vivent dans src/theme/tokens.css.
+ *  - @layer base : harmonisation typographique douce (SF Pro / Plus Jakarta / Inter).
+ *  - @layer components : surfaces Liquid Glass (.card, .glass-bar, .btn-*, .chip-*, .input).
+ *  - Animations fluides inspirées des ressorts iOS.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  body {
+    @apply bg-backdrop font-sans text-ink antialiased;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif tracking-[-0.022em];
+  }
+  button,
+  a,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none ring-2 ring-primary/45 ring-offset-2 ring-offset-paper;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* évite le zoom automatique iOS Safari */
+  }
+  input[type='date'] {
+    @apply min-h-[46px];
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /** Retour tactile souple inspiré iOS. */
+  .tap {
+    @apply transition-transform duration-150 ease-out active:scale-[0.97];
+  }
+  /** Toile lumineuse ambiante permettant au Liquid Glass de réfracter la lumière. */
+  .app-glass-canvas {
+    background-color: rgb(var(--color-paper));
+    background-image: var(--glass-ambient);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* ── Surfaces Liquid Glass ── */
+  .card {
+    @apply rounded-card transition-[background-color,border-color,box-shadow] duration-200;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    border: var(--border-width, 1px) solid var(--glass-border);
+    box-shadow: var(--glass-specular), var(--shadow-soft);
+  }
+
+  .glass-bar {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(28px) saturate(190%);
+    box-shadow: var(--glass-specular);
+  }
+
+  /* ── Boutons Liquid Glass ── */
+  .btn {
+    @apply tap inline-flex items-center justify-center gap-2 rounded-control font-semibold tracking-[-0.01em] transition-[transform,opacity,background-color,box-shadow,filter] duration-150 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:active:scale-100;
+  }
+  .btn-md {
+    @apply px-5 py-3 text-[15px];
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+  .btn-primary {
+    @apply btn btn-md bg-primary text-white shadow-lift hover:brightness-[1.06];
+    box-shadow: var(--shadow-lift);
+  }
+  .btn-success {
+    @apply btn btn-md bg-success text-white hover:brightness-[1.06];
+    box-shadow: 0 12px 28px -12px rgb(var(--color-success) / 0.38), inset 0 1px 0 0 rgb(255 255 255 / 0.32);
+  }
+  .btn-accent {
+    @apply btn btn-md bg-accent text-on-accent hover:brightness-[1.04];
+    box-shadow: 0 12px 26px -12px rgb(var(--color-accent) / 0.38), inset 0 1px 0 0 rgb(255 255 255 / 0.38);
+  }
+  .btn-ghost {
+    @apply btn px-4 py-2.5 text-ink hover:brightness-[1.02];
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-specular), 0 4px 14px -8px rgb(0 0 0 / 0.1);
+  }
+  .btn-danger {
+    @apply btn btn-md border border-primary/35 bg-primary/10 text-primary hover:bg-primary/15;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .icon-btn {
+    @apply tap grid shrink-0 place-items-center rounded-pill text-muted transition-colors hover:text-ink;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-specular), 0 4px 12px -6px rgb(0 0 0 / 0.1);
+  }
+
+  /* ── Pastilles / filtres Liquid Glass ── */
+  .chip {
+    @apply tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-3.5 py-2 text-xs font-semibold transition-all duration-150;
+  }
+  .chip-off {
+    @apply text-muted hover:text-ink;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-specular);
+  }
+  .chip-on {
+    @apply border border-primary/80 bg-primary text-white;
+    box-shadow: 0 8px 20px -10px rgb(var(--color-primary) / 0.45), inset 0 1px 0 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* ── Champs de saisie iOS Glass ── */
+  .input {
+    @apply w-full rounded-control px-3.5 py-2.5 text-ink outline-none transition placeholder:text-muted/60 focus:border-primary/60 focus:ring-4 focus:ring-primary/15;
+    background: var(--glass-bg-subtle);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid var(--glass-stroke);
+    box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.09em] text-muted;
+  }
+
+  /* ── Typographie hiérarchisée douce ── */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.11em];
+  }
+  .section-title {
+    @apply font-serif text-[22px] font-semibold leading-tight tracking-[-0.024em] text-ink;
+  }
+}
+
+/* ───────────────────────── Animations fluides iOS ───────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 70vh, 0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+.confetti-piece {
+  animation: confetti-fall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

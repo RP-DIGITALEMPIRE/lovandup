@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deux anneaux entrelacés + pointe d'élévation lov&Up (100 % flat design) -->
+    <path
+        android:pathData="M44,58m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:pathData="M64,58m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+        android:strokeWidth="5"
+        android:strokeColor="#A7D7C5" />
+    <path
+        android:fillColor="#DA805A"
+        android:pathData="M54,24 L62,35 L46,35 Z" />
+</vector>

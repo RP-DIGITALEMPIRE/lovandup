@@ -1,22 +1,42 @@
 {
-  "name": "lov-and-up",
-  "version": "1.0.0",
-  "main": "index.ts",
+  "name": "lovandup-monorepo",
+  "private": true,
+  "version": "2.0.0",
+  "description": "lov&Up — Plateforme multi-applications (Web App + iOS SwiftUI + Android Jetpack Compose + Backend BFF)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@lovandup/web",
+    "dev:api": "npm run build --workspace=@lovandup/core && npm run dev --workspace=@lovandup/api",
+    "dev:all": "node scripts/dev-all.mjs",
+    "sync:contracts": "npm run build --workspace=@lovandup/core && npm run generate --workspace=@lovandup/api-contract",
+    "check:parity": "npm run build --workspace=@lovandup/core && npm run check-parity --workspace=@lovandup/api-contract",
+    "build:core": "npm run build --workspace=@lovandup/core",
+    "build:api": "npm run build --workspace=@lovandup/api",
+    "build:web": "npm run build --workspace=@lovandup/web",
+    "build": "npm run build:core && npm run build:api && npm run build:web",
+    "test:core": "npm run build:core && npm run test --workspace=@lovandup/core",
+    "test:api": "npm run build:core && npm run build:api && npm run test --workspace=@lovandup/api",
+    "test": "npm run test:core && npm run test:api",
+    "verify:all": "npm run sync:contracts && npm run check:parity && npm run build && npm run test"
+  },
   "dependencies": {
-    "expo": "~58.0.26",
-    "expo-status-bar": "~58.0.5",
-    "react": "19.3.0",
-    "react-native": "0.88.1"
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
-  },
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
-  },
-  "private": true
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.12",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.0"
+  }
 }

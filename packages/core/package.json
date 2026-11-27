@@ -1,0 +1,19 @@
+{
+  "name": "@lovandup/core",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Noyau métier pur TypeScript de lov&Up partagé entre Web, Backend API, iOS et Android",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test tests/core.test.mjs"
+  }
+}

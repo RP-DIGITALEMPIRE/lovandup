@@ -1,0 +1,24 @@
+name: LovAndUpApp
+options:
+  bundleIdPrefix: app.lovandup
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  LovAndUpCore:
+    path: ../LovAndUpCore
+targets:
+  LovAndUpApp:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    dependencies:
+      - package: LovAndUpCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lovandup.ios
+        MARKETING_VERSION: "2.0.0"
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.10"
+        INFOPLIST_KEY_CFBundleDisplayName: "lov&Up"
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES

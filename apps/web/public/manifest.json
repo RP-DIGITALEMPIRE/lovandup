@@ -1,0 +1,16 @@
+{
+  "name": "lov&Up — Le pouls de votre relation",
+  "short_name": "lov&Up",
+  "description": "Humeurs, attentions, souvenirs, disputes résolues : l'app complice des couples et trouples.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

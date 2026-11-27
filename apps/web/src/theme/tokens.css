@@ -1,0 +1,184 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  lov&Up — APPLE iOS LIQUID GLASS DESIGN TOKENS (4 AMBIANCES)
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Architecture centralisée des variables CSS :
+ *   1. Palette sémantique RGB (compatible avec l'opacité Tailwind `bg-primary/15`).
+ *   2. Matériaux Liquid Glass (--glass-bg, --glass-bg-strong, --glass-bg-subtle,
+ *      --glass-border, --glass-specular, --glass-ambient).
+ *   3. Typographie harmonisée iOS-native (SF Pro / Plus Jakarta Sans / Inter),
+ *      douce, cohérente et très lisible sur l'ensemble des écrans.
+ *   4. Géométrie squircle Apple unifiée (--radius-card, --radius-control, --radius-pill).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+/* 1. LIQUID GLASS · SAUGE (Défaut — Lumineux, apaisant & organique) */
+:root,
+[data-theme='editorial'] {
+  /* Surfaces & socle */
+  --color-backdrop: 230 236 234;
+  --color-paper: 243 246 245; /* #F3F6F5 brume claire lumineuse */
+  --color-surface: 255 255 255;
+  --color-line: 214 222 218;
+  --color-track: 226 232 229;
+
+  /* Textes */
+  --color-ink: 24 34 30;
+  --color-muted: 96 108 103;
+  --color-on-ink: 248 250 249;
+  --color-on-accent: 28 34 31;
+
+  /* Accents émotionnels */
+  --color-primary: 42 86 72; /* #2A5648 sauge profond lumineux */
+  --color-success: 66 132 104; /* #428468 vert émeraude doux */
+  --color-accent: 218 128 90; /* #DA805A pêche terracotta doux */
+
+  /* Matériaux Apple Liquid Glass */
+  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg-strong: rgb(255 255 255 / 0.8);
+  --glass-bg-subtle: rgb(255 255 255 / 0.44);
+  --glass-border: rgb(255 255 255 / 0.78);
+  --glass-stroke: rgb(24 34 30 / 0.07);
+  --glass-specular: inset 0 1px 0 0 rgb(255 255 255 / 0.92), inset 0 -0.5px 0 0 rgb(24 34 30 / 0.05);
+  --glass-ambient:
+    radial-gradient(90% 45% at 8% 0%, rgb(42 86 72 / 0.11) 0%, transparent 62%),
+    radial-gradient(80% 45% at 94% 12%, rgb(218 128 90 / 0.12) 0%, transparent 60%),
+    radial-gradient(85% 50% at 50% 98%, rgb(66 132 104 / 0.09) 0%, transparent 65%);
+
+  /* Typographie harmonisée iOS douce */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Géométrie Apple squircle unifiée */
+  --radius-card: 1.5rem;
+  --radius-control: 1rem;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+  --shadow-soft: 0 10px 30px -14px rgb(20 32 28 / 0.12), 0 1px 3px 0 rgb(20 32 28 / 0.04);
+  --shadow-lift: 0 14px 32px -12px rgb(42 86 72 / 0.34), inset 0 1px 0 0 rgb(255 255 255 / 0.32);
+
+  color-scheme: light;
+}
+
+/* 2. LIQUID GLASS · SOLAIRE (Chaleureux, pêche & sable lumineux) */
+[data-theme='solaire'] {
+  --color-backdrop: 242 234 226;
+  --color-paper: 250 246 242;
+  --color-surface: 255 255 255;
+  --color-line: 232 222 214;
+  --color-track: 240 233 226;
+
+  --color-ink: 34 31 29;
+  --color-muted: 112 104 98;
+  --color-on-ink: 252 249 246;
+  --color-on-accent: 34 31 29;
+
+  --color-primary: 218 102 78; /* #DA664E corail doux */
+  --color-success: 92 142 122;
+  --color-accent: 240 162 96;
+
+  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg-strong: rgb(255 255 255 / 0.8);
+  --glass-bg-subtle: rgb(255 255 255 / 0.45);
+  --glass-border: rgb(255 255 255 / 0.8);
+  --glass-stroke: rgb(34 31 29 / 0.07);
+  --glass-specular: inset 0 1px 0 0 rgb(255 255 255 / 0.92), inset 0 -0.5px 0 0 rgb(34 31 29 / 0.05);
+  --glass-ambient:
+    radial-gradient(85% 45% at 10% 0%, rgb(240 162 96 / 0.16) 0%, transparent 62%),
+    radial-gradient(80% 45% at 92% 14%, rgb(218 102 78 / 0.12) 0%, transparent 60%),
+    radial-gradient(85% 50% at 50% 98%, rgb(92 142 122 / 0.09) 0%, transparent 65%);
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-control: 1rem;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+  --shadow-soft: 0 10px 30px -14px rgb(34 28 24 / 0.12), 0 1px 3px 0 rgb(34 28 24 / 0.04);
+  --shadow-lift: 0 14px 32px -12px rgb(218 102 78 / 0.36), inset 0 1px 0 0 rgb(255 255 255 / 0.34);
+
+  color-scheme: light;
+}
+
+/* 3. LIQUID GLASS · ROSÉ POP (Frais, framboise & lavande translucide) */
+[data-theme='pop'] {
+  --color-backdrop: 236 232 246;
+  --color-paper: 247 245 252;
+  --color-surface: 255 255 255;
+  --color-line: 222 215 236;
+  --color-track: 234 229 245;
+
+  --color-ink: 34 27 52;
+  --color-muted: 108 98 130;
+  --color-on-ink: 255 255 255;
+  --color-on-accent: 34 27 52;
+
+  --color-primary: 222 72 114; /* #DE4872 framboise lumineux */
+  --color-success: 38 150 136;
+  --color-accent: 242 186 72;
+
+  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg-strong: rgb(255 255 255 / 0.8);
+  --glass-bg-subtle: rgb(255 255 255 / 0.46);
+  --glass-border: rgb(255 255 255 / 0.82);
+  --glass-stroke: rgb(34 27 52 / 0.07);
+  --glass-specular: inset 0 1px 0 0 rgb(255 255 255 / 0.94), inset 0 -0.5px 0 0 rgb(34 27 52 / 0.05);
+  --glass-ambient:
+    radial-gradient(85% 45% at 10% 0%, rgb(222 72 114 / 0.12) 0%, transparent 62%),
+    radial-gradient(80% 45% at 92% 14%, rgb(138 112 224 / 0.13) 0%, transparent 60%),
+    radial-gradient(85% 50% at 50% 98%, rgb(38 150 136 / 0.1) 0%, transparent 65%);
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-control: 1rem;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+  --shadow-soft: 0 10px 30px -14px rgb(34 27 52 / 0.12), 0 1px 3px 0 rgb(34 27 52 / 0.04);
+  --shadow-lift: 0 14px 32px -12px rgb(222 72 114 / 0.36), inset 0 1px 0 0 rgb(255 255 255 / 0.35);
+
+  color-scheme: light;
+}
+
+/* 4. LIQUID GLASS · NOCTURNE (Mode sombre iOS fumé & reflets dorés) */
+[data-theme='nuit'] {
+  --color-backdrop: 10 13 14;
+  --color-paper: 18 22 24;
+  --color-surface: 30 36 39;
+  --color-line: 62 72 76;
+  --color-track: 40 48 52;
+
+  --color-ink: 244 246 248;
+  --color-muted: 158 168 174;
+  --color-on-ink: 18 22 24;
+  --color-on-accent: 18 22 24;
+
+  --color-primary: 234 142 110; /* #EA8E6E ambre lumineux */
+  --color-success: 118 182 158;
+  --color-accent: 242 192 118;
+
+  --glass-bg: rgb(32 38 42 / 0.62);
+  --glass-bg-strong: rgb(24 30 33 / 0.8);
+  --glass-bg-subtle: rgb(255 255 255 / 0.06);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --glass-stroke: rgb(255 255 255 / 0.1);
+  --glass-specular: inset 0 1px 0 0 rgb(255 255 255 / 0.16), inset 0 -0.5px 0 0 rgb(0 0 0 / 0.35);
+  --glass-ambient:
+    radial-gradient(85% 45% at 12% 0%, rgb(234 142 110 / 0.14) 0%, transparent 60%),
+    radial-gradient(80% 45% at 90% 18%, rgb(118 182 158 / 0.12) 0%, transparent 60%),
+    radial-gradient(85% 50% at 50% 98%, rgb(242 192 118 / 0.08) 0%, transparent 65%);
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-control: 1rem;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+  --shadow-soft: 0 14px 34px -14px rgb(0 0 0 / 0.65), 0 1px 3px 0 rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 14px 32px -12px rgb(234 142 110 / 0.34), inset 0 1px 0 0 rgb(255 255 255 / 0.24);
+
+  color-scheme: dark;
+}
